@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Crea una cuenta para acceder a NexusWeb.">
+  <title>Crear cuenta | NexusWeb</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/firebase-auth.js"></script>
+</head>
+<body>
+  <main class="auth-page">
+    <a class="brand" href="index.html" aria-label="NexusWeb, inicio">NexusWeb</a>
+
+    <section class="auth-card auth-card--register" aria-labelledby="page-title">
+      <header class="auth-card__header">
+        <p class="eyebrow">Únete a NexusWeb</p>
+        <h1 id="page-title">Crear una cuenta</h1>
+        <p>Completa tus datos para registrarte.</p>
+      </header>
+
+      <form class="auth-form" id="register-form" method="post" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="first-name">Nombre</label>
+            <input id="first-name" name="nombre" type="text" autocomplete="given-name" placeholder="Tu nombre" required aria-describedby="first-name-error">
+            <p class="field__error" id="first-name-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="last-name">Apellidos</label>
+            <input id="last-name" name="apellidos" type="text" autocomplete="family-name" placeholder="Tus apellidos" required aria-describedby="last-name-error">
+            <p class="field__error" id="last-name-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field field--full">
+            <label for="register-email">Correo electrónico</label>
+            <div class="input-wrap input-wrap--icon">
+              <svg class="input-wrap__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="m3 7 9 6 9-6"></path>
+              </svg>
+              <input id="register-email" name="correo" type="email" autocomplete="email" placeholder="nombre@ejemplo.com" required aria-describedby="register-email-error">
+            </div>
+            <p class="field__error" id="register-email-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="register-password">Contraseña</label>
+            <div class="input-wrap">
+              <input id="register-password" name="contrasena" type="password" autocomplete="new-password" placeholder="Al menos 8 caracteres" minlength="8" required aria-describedby="register-password-error">
+              <button class="password-toggle" type="button" data-toggle-password="register-password" aria-label="Mostrar contraseña" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+            <p class="field__error" id="register-password-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="confirm-password">Repetir contraseña</label>
+            <div class="input-wrap">
+              <input id="confirm-password" name="repetir_contrasena" type="password" autocomplete="new-password" placeholder="Vuelve a escribirla" required aria-describedby="confirm-password-error">
+              <button class="password-toggle" type="button" data-toggle-password="confirm-password" aria-label="Mostrar contraseña" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+            <p class="field__error" id="confirm-password-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="birth-date">Fecha de nacimiento</label>
+            <input id="birth-date" name="fecha_nacimiento" type="date" autocomplete="bday" required aria-describedby="birth-date-error">
+            <p class="field__error" id="birth-date-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="phone">Teléfono <span class="label-hint">(opcional)</span></label>
+            <input id="phone" name="telefono" type="tel" autocomplete="tel" placeholder="+34 600 000 000">
+          </div>
+
+          <div class="field field--full">
+            <label for="address">Dirección postal</label>
+            <input id="address" name="direccion" type="text" autocomplete="street-address" placeholder="Calle, número, ciudad y código postal" required aria-describedby="address-error">
+            <p class="field__error" id="address-error" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="consent">
+          <input id="privacy-consent" name="acepta_privacidad" type="checkbox" required aria-describedby="privacy-consent-error">
+          <label for="privacy-consent">
+            He leído y acepto el tratamiento de mis datos personales conforme al RGPD y la LOPDGDD.
+          </label>
+          <p class="field__error consent__error" id="privacy-consent-error" aria-live="polite"></p>
+        </div>
+
+        <p class="form-status" id="register-status" role="status" aria-live="polite"></p>
+        <button class="button button--primary" type="submit">Crear cuenta</button>
+      </form>
+
+      <p class="auth-switch">¿Ya tienes una cuenta? <a href="login.html">Inicia sesión</a></p>
+    </section>
+  </main>
+</body>
+</html>

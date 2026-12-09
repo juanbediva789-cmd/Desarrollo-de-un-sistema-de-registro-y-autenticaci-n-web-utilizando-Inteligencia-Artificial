@@ -1,0 +1,682 @@
+/* ==========================================================================
+   1. VARIABLES Y RESET BASE  (MOBILE-FIRST: diseño base < 600px)
+   ========================================================================== */
+:root {
+  --bg-page: #f7f5f2;
+  --bg-surface: #ffffff;
+  --text-main: #1f2421;
+  --text-muted: #5c6660;
+  --accent: #b8332a;
+  --accent-dark: #8e241d;
+  --border-subtle: #e3ded7;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --shadow-card: 0 10px 25px -8px rgba(31, 36, 33, 0.14);
+  --shadow-card-hover: 0 18px 34px -10px rgba(31, 36, 33, 0.22);
+  /* Curva Bézier personalizada para las animaciones */
+  --ease-bounce: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   2. LAYOUT BASE MÓVIL (< 600px) -> FLEXBOX EN 1 COLUMNA
+   ========================================================================== */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 1rem;
+}
+
+.brand {
+  order: 1;
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.main-nav {
+  order: 3;
+  width: 100%;
+}
+
+.brand__link {
+  font-weight: 800;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.nav-list a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.nav-list a:hover,
+.nav-list a:focus-visible {
+  color: var(--accent);
+}
+
+/* Acceso de usuario (login / sesión iniciada) */
+.session {
+  order: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.session[data-state="loading"] {
+  visibility: hidden;
+}
+
+.btn-session {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s var(--ease-bounce);
+}
+
+.btn-session svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn-session:hover,
+.btn-session:focus-visible {
+  background-color: rgba(184, 51, 42, 0.08);
+}
+
+.btn-session:active {
+  transform: scale(0.96);
+}
+
+.btn-session--primary {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-session--primary:hover,
+.btn-session--primary:focus-visible {
+  background-color: var(--accent-dark);
+}
+
+/* En móvil solo se muestra el acceso principal; el registro está enlazado desde el login */
+.session__register {
+  display: none;
+}
+
+.session__user {
+  display: none;
+  max-width: 16ch;
+  overflow: hidden;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aviso {
+  margin: 0 0 1rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(184, 51, 42, 0.3);
+  border-radius: 12px;
+  background-color: #fdecea;
+  color: var(--accent-dark);
+  font-size: 0.9rem;
+}
+
+.aviso:empty {
+  display: none;
+}
+
+.sidebar {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.85rem 1rem;
+}
+
+.sidebar__title {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.sidebar__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sidebar__list a {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.sidebar__list a:hover,
+.sidebar__list a:focus-visible {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.gallery-main {
+  padding: 1.25rem 1rem 2.5rem;
+}
+
+.cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   3. TARJETAS (CARDS) Y MICROINTERACCIONES
+   ========================================================================== */
+.card {
+  /* Preparado para la fase JS: el orden visual se controla con --card-order */
+  order: var(--card-order, 0);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition:
+    transform 0.35s var(--ease-bounce),
+    box-shadow 0.35s var(--ease-bounce),
+    border-color 0.25s ease;
+}
+
+/* Foco y hover animados (puntero o teclado) */
+.card:hover,
+.card:focus-within {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(184, 51, 42, 0.35);
+}
+
+/* Fase JS (futura): al marcar "Me gusta", la tarjeta pasa al primer puesto */
+.card.is-liked {
+  order: -1;
+}
+
+/* Efecto PERMANENTE: tarjeta marcada con "Guardar en ruta" (selector :checked) */
+.card:has(.route-toggle:checked) {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(184, 51, 42, 0.35), var(--shadow-card);
+}
+
+.card__footer {
+  position: relative;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.card__title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   4. IMAGEN + OVERLAY ESTILO PINTEREST
+   ========================================================================== */
+.card__media {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: #ece8e1;
+}
+
+.card__media img {
+  transition: transform 0.5s var(--ease-bounce), filter 0.35s ease;
+}
+
+/* Overlay inicialmente oculto (opacity + pointer-events: sigue siendo enfocable con teclado) */
+.card__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1.1rem;
+  background: linear-gradient(
+    to top,
+    rgba(18, 21, 19, 0.9) 0%,
+    rgba(18, 21, 19, 0.58) 60%,
+    rgba(18, 21, 19, 0.18) 100%
+  );
+  color: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-bounce);
+}
+
+/* Al hacer hover/foco: la imagen se oscurece y aparece el overlay */
+.card__media:hover img,
+.card:focus-within .card__media img {
+  transform: scale(1.05);
+  filter: brightness(0.78);
+}
+
+.card__media:hover .card__overlay,
+.card:focus-within .card__overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.card__desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.card__actions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.card__actions li {
+  display: block;
+}
+
+/* Iconos (SVG en línea) */
+.icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.icon--heart {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.icon--external {
+  fill: currentColor;
+}
+
+.btn-like,
+.btn-external {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s var(--ease-bounce);
+}
+
+.btn-like {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-family: inherit;
+  padding: 0;
+}
+
+.btn-like:hover,
+.btn-like:focus-visible {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.1);
+}
+
+/* Estado "Me gusta" (preparado para la fase JS): corazón vacío -> relleno */
+.btn-like[aria-pressed="true"],
+.btn-like.is-liked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-like[aria-pressed="true"] .icon--heart,
+.btn-like.is-liked .icon--heart {
+  fill: currentColor;
+}
+
+.btn-external {
+  border: 1px solid transparent;
+  background-color: #ffffff;
+  color: var(--text-main);
+}
+
+.btn-external:hover,
+.btn-external:focus-visible {
+  background-color: var(--bg-page);
+  transform: scale(1.1);
+}
+
+/* ==========================================================================
+   5. BOTÓN DE ACCIÓN "GUARDAR EN RUTA" -> EFECTO PERMANENTE (:checked)
+   El checkbox queda oculto visualmente pero accesible; la etiqueta hace de botón.
+   ========================================================================== */
+.route-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+}
+
+.btn-action {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--accent);
+  user-select: none;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s var(--ease-bounce);
+}
+
+.btn-action:hover {
+  background-color: rgba(184, 51, 42, 0.08);
+}
+
+.btn-action:active {
+  transform: scale(0.96);
+}
+
+.btn-action__on {
+  display: none;
+}
+
+.route-toggle:focus-visible + .btn-action {
+  outline: 3px solid rgba(184, 51, 42, 0.45);
+  outline-offset: 2px;
+}
+
+/* Estado marcado: cambio estético drástico + cambio de visibilidad del texto */
+.route-toggle:checked + .btn-action {
+  background-color: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: #ffffff;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.route-toggle:checked + .btn-action .btn-action__off {
+  display: none;
+}
+
+.route-toggle:checked + .btn-action .btn-action__on {
+  display: inline;
+}
+
+/* Pantallas táctiles (sin hover): el overlay y sus iconos quedan visibles */
+@media (hover: none) {
+  .card__overlay {
+    opacity: 1;
+    pointer-events: auto;
+    background: linear-gradient(
+      to top,
+      rgba(18, 21, 19, 0.88) 0%,
+      rgba(18, 21, 19, 0.5) 45%,
+      rgba(18, 21, 19, 0) 100%
+    );
+  }
+}
+
+/* Tableta y escritorio: se muestran también "Registrarse" y el saludo */
+@media (width >= 600px) {
+  .session__register {
+    display: inline-flex;
+  }
+
+  .session__user {
+    display: inline;
+  }
+}
+
+/* ==========================================================================
+   6. TABLETA: 600px <= ancho <= 800px  ->  GRID DE 2 COLUMNAS
+   ========================================================================== */
+@media (width >= 600px) and (width <= 800px) {
+  .cards-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+/* ==========================================================================
+   7. ESCRITORIO: ancho > 800px -> CSS GRID AVANZADO
+      cabecera + aside fijo + galería Flexbox fluida + pie
+   ========================================================================== */
+@media (width > 800px) {
+  body {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "header  header"
+      "sidebar main"
+      "footer  footer";
+    min-height: 100vh;
+  }
+
+  .site-header {
+    grid-area: header;
+    flex-wrap: nowrap;
+    gap: 1.5rem;
+    padding: 1rem 2rem;
+  }
+
+  .main-nav {
+    order: 2;
+    width: auto;
+    margin-left: auto;
+  }
+
+  .nav-list {
+    margin: 0;
+  }
+
+  .sidebar {
+    grid-area: sidebar;
+    border-bottom: none;
+    border-right: 1px solid var(--border-subtle);
+    padding: 1.5rem 1.25rem;
+  }
+
+  .sidebar__list {
+    flex-direction: column;
+    position: sticky;
+    top: 1.5rem;
+  }
+
+  .gallery-main {
+    grid-area: main;
+    padding: 2rem;
+  }
+
+  /* Galería Flexbox fluida: en móvil era column, aquí vuelve a row */
+  .cards-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .card {
+    flex: 1 1 calc(33.333% - 1rem);
+    min-width: 260px;
+  }
+
+  .site-footer {
+    grid-area: footer;
+  }
+}
+
+/* ==========================================================================
+   8. IMPRESIÓN
+   ========================================================================== */
+@media print {
+  body {
+    display: block;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12pt;
+    line-height: 1.45;
+  }
+
+  /* Se oculta el menú lateral, la navegación y los botones de interacción */
+  .sidebar,
+  .main-nav,
+  .session,
+  .aviso,
+  .card__actions,
+  .route-toggle,
+  .btn-action {
+    display: none !important;
+  }
+
+  .site-header,
+  .site-footer {
+    background: #ffffff;
+    border: 0;
+    padding: 0 0 0.75rem;
+    text-align: left;
+    color: #000000;
+  }
+
+  .brand__link {
+    color: #000000;
+  }
+
+  .gallery-main {
+    padding: 0;
+  }
+
+  .cards-container {
+    display: block;
+  }
+
+  .card,
+  .card:hover {
+    background: #ffffff;
+    box-shadow: none;
+    border: 1px solid #999999;
+    border-radius: 0;
+    transform: none;
+    margin-bottom: 1.25rem;
+    break-inside: avoid;
+  }
+
+  .card__media {
+    aspect-ratio: auto;
+    background: none;
+  }
+
+  .card__media img {
+    height: 7cm;
+    filter: none;
+    transform: none;
+  }
+
+  /* El texto explicativo se muestra bajo la imagen, en negro sobre blanco */
+  .card__overlay {
+    position: static;
+    opacity: 1;
+    background: none;
+    color: #000000;
+    padding: 0.5rem 0.75rem 0;
+  }
+
+  .card__desc {
+    font-size: 11pt;
+  }
+}

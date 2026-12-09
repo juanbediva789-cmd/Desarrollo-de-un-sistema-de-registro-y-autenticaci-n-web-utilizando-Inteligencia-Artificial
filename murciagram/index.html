@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MurciaGram | Patrimonio, Naturaleza y Gastronomía de la Región de Murcia</title>
+  <meta name="description" content="Descubre los municipios, paisajes, historia y sabores de la Región de Murcia en MurciaGram, tu tablero visual de inspiración turística.">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph básico -->
+  <meta property="og:title" content="MurciaGram — Región de Murcia">
+  <meta property="og:description" content="Explora el patrimonio histórico, natural y gastronómico de los municipios murcianos.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1 class="brand"><a href="#inicio" class="brand__link">MurciaGram</a></h1>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <ul class="nav-list">
+        <li><a href="#inicio">Explorar</a></li>
+        <li><a href="#patrimonio">Patrimonio</a></li>
+        <li><a href="#naturaleza">Naturaleza</a></li>
+        <li><a href="#gastronomia">Gastronomía</a></li>
+      </ul>
+    </nav>
+    <!-- Acceso de usuario (esquina superior derecha). Si hay sesión, murciagram.js lo sustituye por "Hola, nombre" + "Cerrar sesión" -->
+    <p class="session" id="session">
+      <a class="btn-session btn-session--primary" href="login.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+        <span>Iniciar sesión</span>
+      </a>
+      <a class="btn-session session__register" href="registro.html">Registrarse</a>
+    </p>
+  </header>
+
+  <aside class="sidebar" aria-label="Acceso rápido a municipios">
+    <h2 class="sidebar__title">Municipios</h2>
+    <ul class="sidebar__list">
+      <li><a href="#lorca">Lorca</a></li>
+      <li><a href="#cartagena">Cartagena</a></li>
+      <li><a href="#caravaca">Caravaca de la Cruz</a></li>
+      <li><a href="#jumilla">Jumilla</a></li>
+      <li><a href="#aguilas">Águilas</a></li>
+      <li><a href="#mula">Mula</a></li>
+    </ul>
+  </aside>
+
+  <main id="inicio" class="gallery-main">
+    <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+    <section class="cards-container" aria-label="Galería de municipios">
+
+      <!-- Tarjeta 1: Lorca -->
+      <article id="lorca" class="card" style="--card-order: 1;">
+        <figure class="card__media">
+          <picture>
+            <source media="(width <= 600px)" srcset="assets/img/lorca-mobile.jpg">
+            <img src="assets/img/lorca-desktop.jpg" alt="Castillo y patrimonio histórico de Lorca, Región de Murcia" loading="eager">
+          </picture>
+
+          <figcaption class="card__overlay">
+            <p class="card__desc">Conocida como la Ciudad del Sol, destaca por su fortaleza medieval y su Semana Santa declarada de Interés Turístico Internacional.</p>
+            <menu class="card__actions">
+              <li>
+                <button type="button" class="btn-like" aria-pressed="false" aria-label="Marcar Lorca como Me gusta">
+                  <svg class="icon icon--heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </button>
+              </li>
+              <li>
+                <a href="https://www.lorca.es" target="_blank" rel="noopener noreferrer" class="btn-external" aria-label="Visitar la web oficial de Lorca (se abre en otra pestaña)">
+                  <svg class="icon icon--external" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+                </a>
+              </li>
+            </menu>
+          </figcaption>
+        </figure>
+
+        <footer class="card__footer">
+          <h2 class="card__title">Lorca</h2>
+          <input type="checkbox" id="ruta-lorca" class="route-toggle">
+          <label for="ruta-lorca" class="btn-action">
+            <span class="btn-action__off">Guardar en ruta</span>
+            <span class="btn-action__on">✓ En mi ruta</span>
+          </label>
+        </footer>
+      </article>
+
+      <!-- Tarjeta 2: Cartagena -->
+      <article id="cartagena" class="card" style="--card-order: 2;">
+        <figure class="card__media">
+          <picture>
+            <source media="(width <= 600px)" srcset="assets/img/cartagena-mobile.jpg">
+            <img src="assets/img/cartagena-desktop.jpg" alt="Teatro Romano y puerto de Cartagena" loading="lazy">
+          </picture>
+
+          <figcaption class="card__overlay">
+            <p class="card__desc">Tres milenios de historia mediterránea, arquitectura modernista y yacimientos romanos junto a un puerto natural único.</p>
+            <menu class="card__actions">
+              <li>
+                <button type="button" class="btn-like" aria-pressed="false" aria-label="Marcar Cartagena como Me gusta">
+                  <svg class="icon icon--heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </button>
+              </li>
+              <li>
+                <a href="https://www.cartagena.es" target="_blank" rel="noopener noreferrer" class="btn-external" aria-label="Visitar la web oficial de Cartagena (se abre en otra pestaña)">
+                  <svg class="icon icon--external" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+                </a>
+              </li>
+            </menu>
+          </figcaption>
+        </figure>
+
+        <footer class="card__footer">
+          <h2 class="card__title">Cartagena</h2>
+          <input type="checkbox" id="ruta-cartagena" class="route-toggle">
+          <label for="ruta-cartagena" class="btn-action">
+            <span class="btn-action__off">Guardar en ruta</span>
+            <span class="btn-action__on">✓ En mi ruta</span>
+          </label>
+        </footer>
+      </article>
+
+      <!-- Tarjeta 3: Jumilla -->
+      <article id="jumilla" class="card" style="--card-order: 3;">
+        <figure class="card__media">
+          <picture>
+            <source media="(width <= 600px)" srcset="assets/img/jumilla-mobile.jpg">
+            <img src="assets/img/jumilla-desktop.jpg" alt="Viñedos y castillo de Jumilla" loading="lazy">
+          </picture>
+
+          <figcaption class="card__overlay">
+            <p class="card__desc">Tierra de Monastrell, vinos con denominación de origen, paisajes de secano y un castillo coronando el cerro.</p>
+            <menu class="card__actions">
+              <li>
+                <button type="button" class="btn-like" aria-pressed="false" aria-label="Marcar Jumilla como Me gusta">
+                  <svg class="icon icon--heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </button>
+              </li>
+              <li>
+                <a href="https://www.jumilla.org" target="_blank" rel="noopener noreferrer" class="btn-external" aria-label="Visitar la web oficial de Jumilla (se abre en otra pestaña)">
+                  <svg class="icon icon--external" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+                </a>
+              </li>
+            </menu>
+          </figcaption>
+        </figure>
+
+        <footer class="card__footer">
+          <h2 class="card__title">Jumilla</h2>
+          <input type="checkbox" id="ruta-jumilla" class="route-toggle">
+          <label for="ruta-jumilla" class="btn-action">
+            <span class="btn-action__off">Guardar en ruta</span>
+            <span class="btn-action__on">✓ En mi ruta</span>
+          </label>
+        </footer>
+      </article>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>MurciaGram · Promoción turística de la Región de Murcia</p>
+  </footer>
+
+  <script type="module" src="js/murciagram.js"></script>
+</body>
+</html>
